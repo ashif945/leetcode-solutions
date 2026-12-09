@@ -10,8 +10,9 @@ class Solution {
             int sum = 0;
             int mid = low + (high - low) / 2;
             for(int j=0; j<nums.length; j++){
-                double div = Math.ceil((double)nums[j] / (double)mid);
+                int div = (nums[j] + mid - 1) / mid;
                 sum += div;
+                if(sum>threshold) break;
             }
             if(sum <= threshold){
                 ans = Math.min(ans, mid);
